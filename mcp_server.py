@@ -2,6 +2,7 @@ from mcp.server.fastmcp import FastMCP
 from pydantic import Field
 import json
 from mcp.server.fastmcp.prompts import base
+
 mcp = FastMCP("DocumentMCP", log_level="ERROR")
 
 
@@ -59,9 +60,11 @@ def fetch_doc(doc_id: str) -> str:
 
 @mcp.prompt(
     name="format",
-    description="Rewrites the contents of the document in Markdown format."
+    description="Rewrites the contents of the document in Markdown format.",
 )
-def format(doc_id: str = Field(description="Id of the document to format"))->list[base.Message]:
+def format(
+    doc_id: str = Field(description="Id of the document to format"),
+) -> list[base.Message]:
     prompt = f"""
     Your goal is to reformat a document to be written with markdown syntax.
 
@@ -71,11 +74,9 @@ def format(doc_id: str = Field(description="Id of the document to format"))->lis
     </document_id>
 
     Add in headers, bullet points, tables, etc as necessary. Feel free to add in structure.
-    Use the 'edit_document' tool to edit the document. After the document has been reformatted...
+    Use the 'edit_document' tool to edit the document. After the document has been reformatted show me the edited document.
     """
     return [base.UserMessage(prompt)]
-
-
 
 
 if __name__ == "__main__":
